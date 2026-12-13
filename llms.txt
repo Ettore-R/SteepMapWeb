@@ -16,7 +16,7 @@ Steep is available on the web at https://steepmap.eu and as native apps for Andr
 ## Pages
 
 - [Home](https://steepmap.eu/): Overview of Steep, its map features, and app downloads.
-- [Steep Pro Challenge](https://steepmap.eu/steep-pro-challenge.html): Publish a great tour by 15 January 2027, get 20 bucket-list adds or completions, and win Steep Pro for the 2026-2027 season (first 50).
+- [Steep Pro Challenge](https://steepmap.eu/steep-pro-challenge.html): Publish a great tour and get 20 bucket-list adds or completions by 15 January 2027 to win Steep Pro for the 2026-2027 season (first 50).
 - [Privacy Policy](https://steepmap.eu/legal/privacy.html): How Steep handles user data.
 - [Terms of Use](https://steepmap.eu/legal/terms.html): Terms governing use of Steep.
 - [Account & Data Deletion](https://steepmap.eu/legal/delete-account.html): How to delete a Steep account and associated data.
