@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Steep Pro Challenge - STEEP map</title>
-<meta name="description" content="Publish a great tour on STEEP map by 15 January 2027. Get 20 people to bucket-list it or tick it off and win Steep Pro for the 2026-2027 season. First 50 only." />
+<title data-i18n="meta.title">Steep Pro Challenge - STEEP map</title>
+<meta name="description" data-i18n-content="meta.desc" content="Publish a great tour on STEEP map by 15 January 2027. Get 20 people to bucket-list it or tick it off and win Steep Pro for the 2026-2027 season. First 50 only." />
 <meta name="theme-color" content="#0a1420" />
 <link rel="canonical" href="https://steepmap.eu/steep-pro-challenge.html" />
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="STEEP map" />
 <meta property="og:url" content="https://steepmap.eu/steep-pro-challenge.html" />
-<meta property="og:title" content="Steep Pro Challenge - publish a tour, win a season of Pro" />
-<meta property="og:description" content="Publish a great tour by 15 January 2027. 20 saves or completions = Steep Pro for the 2026-2027 season. First 50 only." />
+<meta property="og:title" data-i18n-content="og.title" content="Steep Pro Challenge - publish a tour, win a season of Pro" />
+<meta property="og:description" data-i18n-content="og.desc" content="Publish a great tour by 15 January 2027. 20 saves or completions = Steep Pro for the 2026-2027 season. First 50 only." />
 <meta property="og:image" content="https://steepmap.eu/media/brand/og-cover.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 
@@ -61,6 +61,15 @@
   .brand .mark img{width:22px;height:auto}
   .brand .wm{letter-spacing:.03em}
   .brand .wm-sub{font-weight:500;font-size:.62em;letter-spacing:.05em;opacity:.62;margin-left:.3em}
+  .nav-right{display:flex;align-items:center;gap:1.4rem}
+  .lang-switch{display:inline-flex;align-items:center;gap:.35rem;color:rgba(255,255,255,.85);cursor:pointer}
+  .lang-switch:hover{color:#fff}
+  .lang-switch svg{width:18px;height:18px;flex:none}
+  .lang-switch select{appearance:none;-webkit-appearance:none;background:transparent;border:0;color:inherit;font:inherit;font-weight:600;font-size:.92rem;padding:.15rem 1.1rem .15rem .1rem;margin:0;cursor:pointer;line-height:1;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .1rem center}
+  .lang-switch select:focus-visible{outline:2px solid var(--blue-300);outline-offset:3px;border-radius:6px}
+  .lang-switch select option{color:#0b1622;background:#fff}
+  @media(max-width:560px){.nav-right{gap:.9rem}.nav-back{font-size:.85rem}}
   .nav-back{font-weight:600;font-size:.92rem;color:rgba(255,255,255,.85)}
   .nav-back:hover{color:#fff}
 
@@ -79,6 +88,8 @@
   .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
   .pill{display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,var(--sun),var(--sun-2));color:#3a1200;font-weight:800;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;padding:.5rem 1.05rem;border-radius:999px}
   .hero h1{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:800;letter-spacing:-.03em;margin:1.3rem 0 0;max-width:12ch;text-wrap:balance}
+  html:not([lang="en"]) .hero h1{max-width:16ch}
+  html:lang(ja) .hero h1{word-break:keep-all;max-width:none;font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.2}
   .hero h1 .g{background:linear-gradient(120deg,#bfe0ff,#7cc0ff 55%,#ffb488);-webkit-background-clip:text;background-clip:text;color:transparent}
   .hero p.lead{font-size:clamp(1.05rem,1.6vw,1.28rem);color:rgba(255,255,255,.88);max-width:34ch;margin-top:1.3rem}
   .hero .cta-row{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:2rem}
@@ -221,7 +232,20 @@
       <span class="mark"><img src="/media/brand/mark.svg" alt="" /></span>
       <span class="wm">STEEP<span class="wm-sub">map</span></span>
     </a>
-    <a class="nav-back" href="/">&larr; Back to site</a>
+    <div class="nav-right">
+      <label class="lang-switch" aria-label="Language">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+        <select id="langSelect">
+          <option value="en">English</option>
+          <option value="de">Deutsch</option>
+          <option value="fr">Français</option>
+          <option value="it">Italiano</option>
+          <option value="es">Español</option>
+          <option value="ja">日本語</option>
+        </select>
+      </label>
+      <a class="nav-back" href="/" data-i18n="nav.back">&larr; Back to site</a>
+    </div>
   </div>
 </header>
 
@@ -229,23 +253,23 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="pill"><svg class="ic" width="14" height="14"><use href="#i-trophy"/></svg>First 50 only</span>
-      <h1>Publish a tour. <span class="g">Win Steep Pro.</span></h1>
-      <p class="lead">Share a great tour by 15 January 2027. When 20 people save it or ski it, you get Steep Pro for the whole 2026-2027 season.</p>
+      <span class="pill"><svg class="ic" width="14" height="14"><use href="#i-trophy"/></svg><span data-i18n="hero.pill">First 50 only</span></span>
+      <h1 data-i18n="hero.h1">Publish a tour. <span class="g">Win Steep Pro.</span></h1>
+      <p class="lead" data-i18n="hero.lead">Share a great tour by 15 January 2027. When 20 people save it or ski it, you get Steep Pro for the whole 2026-2027 season.</p>
       <div class="cta-row">
-        <a class="btn btn-sun" href="https://app.steepmap.eu/">Open STEEP map</a>
-        <a class="btn btn-ghost" href="#how">How it works</a>
+        <a class="btn btn-sun" href="https://app.steepmap.eu/" data-i18n="btn.open">Open STEEP map</a>
+        <a class="btn btn-ghost" href="#how" data-i18n="hero.how">How it works</a>
       </div>
       <div class="facts">
-        <div class="fact"><div class="num">20</div><div class="lbl">saves + completions</div></div>
-        <div class="fact"><div class="num">50</div><div class="lbl">seasons to win</div></div>
-        <div class="fact"><div class="num">15 Jan</div><div class="lbl">publish by, 2027</div></div>
+        <div class="fact"><div class="num">20</div><div class="lbl" data-i18n="f1.l">saves + completions</div></div>
+        <div class="fact"><div class="num">50</div><div class="lbl" data-i18n="f2.l">seasons to win</div></div>
+        <div class="fact"><div class="num" data-i18n="f3.n">15 Jan</div><div class="lbl" data-i18n="f3.l">publish by, 2027</div></div>
       </div>
     </div>
     <div class="hero-phone">
       <div class="device"><img src="/media/app/app_14.jpg" alt="STEEP map slope overlay" /></div>
-      <div class="float f1"><span class="ib"><svg class="ic"><use href="#i-trophy"/></svg></span><span>Steep Pro<small>2026-2027 season</small></span></div>
-      <div class="float f2"><span class="ib"><svg class="ic"><use href="#i-users"/></svg></span><span>20 / 20<small>you're in</small></span></div>
+      <div class="float f1"><span class="ib"><svg class="ic"><use href="#i-trophy"/></svg></span><span>Steep Pro<small data-i18n="float.season">2026-2027 season</small></span></div>
+      <div class="float f2"><span class="ib"><svg class="ic"><use href="#i-users"/></svg></span><span>20 / 20<small data-i18n="float.in">you're in</small></span></div>
     </div>
   </div>
 </section>
@@ -254,13 +278,13 @@
 <section class="block" id="how">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">How it works</span>
-      <h2>Three steps. That's it.</h2>
+      <span class="eyebrow" data-i18n="how.eb">How it works</span>
+      <h2 data-i18n="how.h2">Three steps. That's it.</h2>
     </div>
     <div class="steps">
-      <div class="step"><div class="badge"><svg class="ic"><use href="#i-pen"/></svg><i>1</i></div><h3>Publish a great tour</h3><p>Create a new route by 15 January 2027, with nice photos and a good description.</p></div>
-      <div class="step"><div class="badge"><svg class="ic"><use href="#i-share"/></svg><i>2</i></div><h3>Get people on it</h3><p>Friends or strangers, it doesn't matter. Share it and let them save or repeat it.</p></div>
-      <div class="step"><div class="badge"><svg class="ic"><use href="#i-mail"/></svg><i>3</i></div><h3>Reach 20, email us</h3><p>When 20 people have bucket-listed or ticked your tour, email us and Steep Pro is yours.</p></div>
+      <div class="step"><div class="badge"><svg class="ic"><use href="#i-pen"/></svg><i>1</i></div><h3 data-i18n="s1.h">Publish a great tour</h3><p data-i18n="s1.p">Create a new route by 15 January 2027, with nice photos and a good description.</p></div>
+      <div class="step"><div class="badge"><svg class="ic"><use href="#i-share"/></svg><i>2</i></div><h3 data-i18n="s2.h">Get people on it</h3><p data-i18n="s2.p">Friends or strangers, it doesn't matter. Share it and let them save or repeat it.</p></div>
+      <div class="step"><div class="badge"><svg class="ic"><use href="#i-mail"/></svg><i>3</i></div><h3 data-i18n="s3.h">Reach 20, email us</h3><p data-i18n="s3.p">When 20 people have bucket-listed or ticked your tour, email us and Steep Pro is yours.</p></div>
     </div>
   </div>
 </section>
@@ -269,17 +293,17 @@
 <section class="block track on-dark" id="track">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">Track your count</span>
-      <h2>Bucket list + done = 20</h2>
-      <p>Open your tour in the app. The two counters under the photos are all that matters, and we add them together.</p>
+      <span class="eyebrow" data-i18n="tr.eb">Track your count</span>
+      <h2 data-i18n="tr.h2">Bucket list + done = 20</h2>
+      <p data-i18n="tr.p">Open your tour in the app. The two counters under the photos are all that matters, and we add them together.</p>
     </div>
 
     <div class="stage">
       <div class="frame-box">
         <div class="side left">
-          <div class="count"><span class="ib"><svg class="ic"><use href="#i-done"/></svg></span><div><div class="n">15</div><div class="t"><b>Done</b>people who skied it</div></div></div>
+          <div class="count"><span class="ib"><svg class="ic"><use href="#i-done"/></svg></span><div><div class="n">15</div><div class="t"><b data-i18n="c.done">Done</b><span data-i18n="c.done2">people who skied it</span></div></div></div>
           <div class="plus">+</div>
-          <div class="count"><span class="ib"><svg class="ic"><use href="#i-bookmark"/></svg></span><div><div class="n">5</div><div class="t"><b>Bucket list</b>people who saved it</div></div></div>
+          <div class="count"><span class="ib"><svg class="ic"><use href="#i-bookmark"/></svg></span><div><div class="n">5</div><div class="t"><b data-i18n="c.bl">Bucket list</b><span data-i18n="c.bl2">people who saved it</span></div></div></div>
         </div>
         <div class="frame">
           <img src="/media/app/challenge-example.webp" alt="A tour in STEEP map showing 15 done and 5 on bucket lists" loading="lazy" />
@@ -293,16 +317,16 @@
                 <circle class="fg" cx="60" cy="60" r="52" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg>
               <b>20</b>
             </div>
-            <h3>You're in</h3>
-            <p>15 + 5 = 20 is enough. Anything above 20 is a bonus.</p>
+            <h3 data-i18n="tot.h">You're in</h3>
+            <p data-i18n="tot.p">15 + 5 = 20 is enough. Anything above 20 is a bonus.</p>
           </div>
         </div>
       </div>
-      <div class="cap">Example tour in the app</div>
+      <div class="cap" data-i18n="cap">Example tour in the app</div>
     </div>
 
     <div class="track-foot">
-      <b>The split doesn't matter.</b> All of these reach the target:
+      <span data-i18n="foot"><b>The split doesn't matter.</b> All of these reach the target:</span>
       <div class="chips"><span>20 + 0</span><span>10 + 10</span><span>0 + 20</span><span>7 + 13</span></div>
     </div>
   </div>
@@ -312,29 +336,29 @@
 <section class="block">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">The rules</span>
-      <h2>The short version</h2>
+      <span class="eyebrow" data-i18n="ru.eb">The rules</span>
+      <h2 data-i18n="ru.h2">The short version</h2>
     </div>
     <div class="rule-grid">
-      <div class="rule"><div class="ri"><svg class="ic"><use href="#i-cal"/></svg></div><h3>Publish in time</h3><p>Between 13 December 2026 and 15 January 2027. Older tours don't count. Reach 20 by 31 March 2027.</p></div>
-      <div class="rule"><div class="ri"><svg class="ic"><use href="#i-cam"/></svg></div><h3>Make it a good tour</h3><p>Follow our <a href="/legal/terms.html">Terms of Use</a>, add appealing photos and a helpful description. We check before awarding.</p></div>
-      <div class="rule"><div class="ri"><svg class="ic"><use href="#i-users"/></svg></div><h3>Other people count</h3><p>20 or more bucket-list adds plus done flags from other users. Each user counts once.</p></div>
-      <div class="rule"><div class="ri"><svg class="ic"><use href="#i-shield"/></svg></div><h3>No self-help</h3><p>Your own actions, fake accounts or swapped saves don't count.</p></div>
-      <div class="rule"><div class="ri"><svg class="ic"><use href="#i-trophy"/></svg></div><h3>First 50 win</h3><p>Ranked by when a tour hits 20. One prize per person: Steep Pro for the 2026-2027 season, no cash alternative.</p></div>
-      <div class="rule hot"><div class="ri"><svg class="ic"><use href="#i-mail"/></svg></div><h3>Claim it by email</h3><p>Write to <a href="mailto:info@steepmap.eu?subject=2026%20contest">info@steepmap.eu</a> with the subject <b>&ldquo;2026 contest&rdquo;</b>, from your STEEP map account email, with a link to your tour. No email, no prize.</p></div>
+      <div class="rule"><div class="ri"><svg class="ic"><use href="#i-cal"/></svg></div><h3 data-i18n="r1.h">Publish in time</h3><p data-i18n="r1.p">Between 13 December 2026 and 15 January 2027. Older tours don't count. Reach 20 by 31 March 2027.</p></div>
+      <div class="rule"><div class="ri"><svg class="ic"><use href="#i-cam"/></svg></div><h3 data-i18n="r2.h">Make it a good tour</h3><p data-i18n="r2.p">Follow our <a href="/legal/terms.html">Terms of Use</a>, add appealing photos and a helpful description. We check before awarding.</p></div>
+      <div class="rule"><div class="ri"><svg class="ic"><use href="#i-users"/></svg></div><h3 data-i18n="r3.h">Other people count</h3><p data-i18n="r3.p">20 or more bucket-list adds plus done flags from other users. Each user counts once.</p></div>
+      <div class="rule"><div class="ri"><svg class="ic"><use href="#i-shield"/></svg></div><h3 data-i18n="r4.h">No self-help</h3><p data-i18n="r4.p">Your own actions, fake accounts or swapped saves don't count.</p></div>
+      <div class="rule"><div class="ri"><svg class="ic"><use href="#i-trophy"/></svg></div><h3 data-i18n="r5.h">First 50 win</h3><p data-i18n="r5.p">Ranked by when a tour hits 20. One prize per person: Steep Pro for the 2026-2027 season, no cash alternative.</p></div>
+      <div class="rule hot"><div class="ri"><svg class="ic"><use href="#i-mail"/></svg></div><h3 data-i18n="r6.h">Claim it by email</h3><p data-i18n="r6.p">Write to <a href="mailto:info@steepmap.eu?subject=2026%20contest">info@steepmap.eu</a> with the subject <b>&ldquo;2026 contest&rdquo;</b>, from your STEEP map account email, with a link to your tour. No email, no prize.</p></div>
     </div>
-    <p class="fine">STEEP map may disqualify entries that break these rules or manipulate the counts, and may change or end the challenge if needed. Questions? <a href="mailto:info@steepmap.eu">info@steepmap.eu</a></p>
+    <p class="fine" data-i18n="fine">STEEP map may disqualify entries that break these rules or manipulate the counts, and may change or end the challenge if needed. Questions? <a href="mailto:info@steepmap.eu">info@steepmap.eu</a></p>
   </div>
 </section>
 
 <!-- ============ FINAL ============ -->
 <section class="final">
   <div class="wrap">
-    <h2>Got a line worth sharing?</h2>
-    <p>Publish it, spread the word, and ski the season with Pro.</p>
+    <h2 data-i18n="fin.h">Got a line worth sharing?</h2>
+    <p data-i18n="fin.p">Publish it, spread the word, and ski the season with Pro.</p>
     <div class="row">
-      <a class="btn btn-sun" href="https://app.steepmap.eu/">Open STEEP map</a>
-      <a class="btn btn-ghost" href="mailto:info@steepmap.eu?subject=2026%20contest"><svg class="ic"><use href="#i-mail"/></svg>Reached 20? Email us</a>
+      <a class="btn btn-sun" href="https://app.steepmap.eu/" data-i18n="btn.open">Open STEEP map</a>
+      <a class="btn btn-ghost" href="mailto:info@steepmap.eu?subject=2026%20contest"><svg class="ic"><use href="#i-mail"/></svg><span data-i18n="fin.mail">Reached 20? Email us</span></a>
     </div>
   </div>
 </section>
@@ -342,9 +366,40 @@
 <footer>
   <div class="in">
     <span>&copy; <span id="year"></span> STEEP map &middot; Ettore Rasca</span>
-    <span class="links"><a href="/legal/terms.html">Terms of use</a><a href="/legal/privacy.html">Privacy policy</a></span>
+    <span class="links"><a href="/legal/terms.html" data-i18n="ft.terms">Terms of use</a><a href="/legal/privacy.html" data-i18n="ft.priv">Privacy policy</a></span>
   </div>
 </footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<script>
+/* Language: same mechanism and storage key ('lang') as the homepage, so the choice carries over. */
+(function(){
+  var SUPPORTED=['en','de','fr','it','es','ja'];
+  var I18N={"de": {"nav.back": "&larr; Zurück zur Website", "hero.pill": "Nur für die ersten 50", "hero.h1": "Teile eine Tour. <span class=\"g\">Gewinne Steep Pro.</span>", "hero.lead": "Veröffentliche bis zum 15. Januar 2027 eine tolle Tour. Sobald 20 Leute sie auf die Bucket-List setzen oder als erledigt markieren, bekommst du Steep Pro für die ganze Saison 2026-2027.", "btn.open": "STEEP map öffnen", "hero.how": "So funktioniert's", "f1.l": "Bucket-List + Erledigt", "f2.l": "Saisons zu gewinnen", "f3.n": "15. Jan", "f3.l": "Veröffentlichen bis 2027", "float.season": "Saison 2026-2027", "float.in": "du bist dabei", "how.eb": "So funktioniert's", "how.h2": "Drei Schritte. Mehr nicht.", "s1.h": "Veröffentliche eine tolle Tour", "s1.p": "Erstelle bis zum 15. Januar 2027 eine neue Route, mit schönen Fotos und einer guten Beschreibung.", "s2.h": "Bring Leute dazu", "s2.p": "Freunde oder Fremde, egal. Teile sie und lass sie speichern oder nachfahren.", "s3.h": "20 erreichen, uns mailen", "s3.p": "Wenn 20 Leute deine Tour auf die Bucket-List gesetzt oder abgehakt haben, schreib uns eine E-Mail und Steep Pro gehört dir.", "tr.eb": "Deinen Stand verfolgen", "tr.h2": "Bucket-List + Erledigt = 20", "tr.p": "Öffne deine Tour in der App. Die beiden Zähler unter den Fotos sind alles, was zählt. Wir addieren sie.", "c.done": "Erledigt", "c.done2": "Leute, die sie gefahren sind", "c.bl": "Bucket-List", "c.bl2": "Leute, die sie gespeichert haben", "tot.h": "Du bist dabei", "tot.p": "15 + 5 = 20 reicht. Alles darüber ist ein Bonus.", "cap": "Beispieltour in der App", "foot": "<b>Die Aufteilung ist egal.</b> Alle diese Kombinationen erreichen das Ziel:", "ru.eb": "Die Regeln", "ru.h2": "Die Kurzfassung", "r1.h": "Rechtzeitig veröffentlichen", "r1.p": "Zwischen dem 13. Dezember 2026 und dem 15. Januar 2027. Ältere Touren zählen nicht. Die 20 erreichst du bis zum 31. März 2027.", "r2.h": "Mach eine gute Tour daraus", "r2.p": "Halte dich an unsere <a href=\"/legal/terms.html\">Nutzungsbedingungen</a>, füge ansprechende Fotos und eine hilfreiche Beschreibung hinzu. Wir prüfen vor der Vergabe.", "r3.h": "Andere Leute zählen", "r3.p": "Mindestens 20 Bucket-List-Einträge plus Erledigt-Markierungen von anderen Nutzern. Jeder Nutzer zählt einmal.", "r4.h": "Keine Eigenhilfe", "r4.p": "Eigene Aktionen, Fake-Accounts oder getauschte Speicherungen zählen nicht.", "r5.h": "Die ersten 50 gewinnen", "r5.p": "Es zählt, wann eine Tour die 20 erreicht. Ein Preis pro Person: Steep Pro für die Saison 2026-2027, keine Barauszahlung.", "r6.h": "Per E-Mail einlösen", "r6.p": "Schreib an <a href=\"mailto:info@steepmap.eu?subject=2026%20contest\">info@steepmap.eu</a> mit dem Betreff <b>&ldquo;2026 contest&rdquo;</b>, von der E-Mail-Adresse deines STEEP-map-Kontos und mit einem Link zu deiner Tour. Keine E-Mail, kein Preis.", "fine": "STEEP map kann Teilnahmen ausschließen, die gegen diese Regeln verstoßen oder die Zähler manipulieren, und die Challenge bei Bedarf ändern oder beenden. Fragen? <a href=\"mailto:info@steepmap.eu\">info@steepmap.eu</a>", "fin.h": "Eine Tour, die es wert ist, geteilt zu werden?", "fin.p": "Veröffentliche sie, sag es weiter und fahr die Saison mit Pro.", "fin.mail": "20 erreicht? Schreib uns", "ft.terms": "Nutzungsbedingungen", "ft.priv": "Datenschutzerklärung", "meta.title": "Steep-Pro-Challenge – STEEP map", "meta.desc": "Veröffentliche bis zum 15. Januar 2027 eine tolle Tour auf STEEP map. Bring 20 Leute dazu, sie auf die Bucket-List zu setzen oder abzuhaken, und gewinne Steep Pro für die Saison 2026-2027. Nur die ersten 50.", "og.title": "Steep-Pro-Challenge – Tour veröffentlichen, eine Saison Pro gewinnen", "og.desc": "Veröffentliche bis zum 15. Januar 2027 eine tolle Tour. 20 Speicherungen oder Erledigt-Markierungen = Steep Pro für die Saison 2026-2027. Nur die ersten 50."}, "fr": {"nav.back": "&larr; Retour au site", "hero.pill": "Les 50 premiers seulement", "hero.h1": "Publiez une sortie. <span class=\"g\">Gagnez Steep Pro.</span>", "hero.lead": "Publiez une belle sortie avant le 15 janvier 2027. Quand 20 personnes l'ajoutent à leur bucket list ou la marquent comme faite, vous gagnez Steep Pro pour toute la saison 2026-2027.", "btn.open": "Ouvrir STEEP map", "hero.how": "Comment ça marche", "f1.l": "ajouts + sorties faites", "f2.l": "saisons à gagner", "f3.n": "15 janv.", "f3.l": "à publier avant, 2027", "float.season": "saison 2026-2027", "float.in": "vous y êtes", "how.eb": "Comment ça marche", "how.h2": "Trois étapes. C'est tout.", "s1.h": "Publiez une belle sortie", "s1.p": "Créez un nouvel itinéraire avant le 15 janvier 2027, avec de belles photos et une bonne description.", "s2.h": "Faites-la connaître", "s2.p": "Amis ou inconnus, peu importe. Partagez-la et laissez-les l'enregistrer ou la refaire.", "s3.h": "Atteignez 20, écrivez-nous", "s3.p": "Quand 20 personnes ont ajouté votre sortie à leur bucket list ou l'ont cochée, écrivez-nous et Steep Pro est à vous.", "tr.eb": "Suivez votre compteur", "tr.h2": "Bucket list + faites = 20", "tr.p": "Ouvrez votre sortie dans l'appli. Les deux compteurs sous les photos sont tout ce qui compte, et nous les additionnons.", "c.done": "Faites", "c.done2": "personnes qui l'ont skiée", "c.bl": "Bucket list", "c.bl2": "personnes qui l'ont enregistrée", "tot.h": "Vous y êtes", "tot.p": "15 + 5 = 20 suffit. Au-delà de 20, c'est un bonus.", "cap": "Exemple de sortie dans l'appli", "foot": "<b>La répartition n'a pas d'importance.</b> Toutes ces combinaisons atteignent l'objectif :", "ru.eb": "Le règlement", "ru.h2": "La version courte", "r1.h": "Publiez à temps", "r1.p": "Entre le 13 décembre 2026 et le 15 janvier 2027. Les sorties plus anciennes ne comptent pas. Atteignez 20 avant le 31 mars 2027.", "r2.h": "Une bonne sortie", "r2.p": "Respectez nos <a href=\"/legal/terms.html\">Conditions d'utilisation</a>, ajoutez de belles photos et une description utile. Nous vérifions avant d'attribuer le prix.", "r3.h": "Les autres comptent", "r3.p": "20 ajouts à la bucket list ou sorties cochées ou plus, venant d'autres utilisateurs. Chaque utilisateur compte une fois.", "r4.h": "Pas de triche", "r4.p": "Vos propres actions, les faux comptes ou les enregistrements échangés ne comptent pas.", "r5.h": "Les 50 premiers gagnent", "r5.p": "Classement selon le moment où une sortie atteint 20. Un seul prix par personne : Steep Pro pour la saison 2026-2027, sans contrepartie en argent.", "r6.h": "Réclamez par e-mail", "r6.p": "Écrivez à <a href=\"mailto:info@steepmap.eu?subject=2026%20contest\">info@steepmap.eu</a> avec l'objet <b>&ldquo;2026 contest&rdquo;</b>, depuis l'e-mail de votre compte STEEP map, avec un lien vers votre sortie. Pas d'e-mail, pas de prix.", "fine": "STEEP map peut disqualifier les participations qui enfreignent ce règlement ou manipulent les compteurs, et peut modifier ou arrêter le défi si nécessaire. Des questions ? <a href=\"mailto:info@steepmap.eu\">info@steepmap.eu</a>", "fin.h": "Une ligne qui mérite d'être partagée ?", "fin.p": "Publiez-la, faites passer le mot et skiez toute la saison avec Pro.", "fin.mail": "20 atteints ? Écrivez-nous", "ft.terms": "Conditions d'utilisation", "ft.priv": "Politique de confidentialité", "meta.title": "Défi Steep Pro – STEEP map", "meta.desc": "Publiez une belle sortie sur STEEP map avant le 15 janvier 2027. Faites-la ajouter à la bucket list ou cocher par 20 personnes et gagnez Steep Pro pour la saison 2026-2027. Les 50 premiers seulement.", "og.title": "Défi Steep Pro – publiez une sortie, gagnez une saison Pro", "og.desc": "Publiez une belle sortie avant le 15 janvier 2027. 20 ajouts ou sorties faites = Steep Pro pour la saison 2026-2027. Les 50 premiers seulement."}, "it": {"nav.back": "&larr; Torna al sito", "hero.pill": "Solo i primi 50", "hero.h1": "Pubblica un tour. <span class=\"g\">Vinci Steep Pro.</span>", "hero.lead": "Pubblica un bel tour entro il 15 gennaio 2027. Quando 20 persone lo aggiungono alla bucket list o lo segnano come fatto, ottieni Steep Pro per tutta la stagione 2026-2027.", "btn.open": "Apri STEEP map", "hero.how": "Come funziona", "f1.l": "salvataggi + completati", "f2.l": "stagioni da vincere", "f3.n": "15 gen", "f3.l": "pubblica entro, 2027", "float.season": "stagione 2026-2027", "float.in": "ci sei", "how.eb": "Come funziona", "how.h2": "Tre passi. Tutto qui.", "s1.h": "Pubblica un bel tour", "s1.p": "Crea un nuovo itinerario entro il 15 gennaio 2027, con belle foto e una buona descrizione.", "s2.h": "Fallo conoscere", "s2.p": "Amici o sconosciuti, non importa. Condividilo e lascia che lo salvino o lo ripetano.", "s3.h": "Arriva a 20, scrivici", "s3.p": "Quando 20 persone hanno aggiunto il tuo tour alla bucket list o lo hanno spuntato, scrivici e Steep Pro è tuo.", "tr.eb": "Segui il tuo conteggio", "tr.h2": "Bucket list + fatti = 20", "tr.p": "Apri il tuo tour nell'app. I due contatori sotto le foto sono tutto ciò che conta, e li sommiamo.", "c.done": "Fatto", "c.done2": "persone che l'hanno sciato", "c.bl": "Bucket list", "c.bl2": "persone che l'hanno salvato", "tot.h": "Ci sei", "tot.p": "15 + 5 = 20 basta. Oltre 20 è un bonus.", "cap": "Tour di esempio nell'app", "foot": "<b>La suddivisione non conta.</b> Tutte queste combinazioni raggiungono l'obiettivo:", "ru.eb": "Il regolamento", "ru.h2": "La versione breve", "r1.h": "Pubblica in tempo", "r1.p": "Tra il 13 dicembre 2026 e il 15 gennaio 2027. I tour più vecchi non contano. Arriva a 20 entro il 31 marzo 2027.", "r2.h": "Fai un buon tour", "r2.p": "Rispetta i nostri <a href=\"/legal/terms.html\">Termini di utilizzo</a>, aggiungi foto accattivanti e una descrizione utile. Controlliamo prima di assegnare il premio.", "r3.h": "Contano gli altri", "r3.p": "20 o più aggiunte alla bucket list più segni di completato da altri utenti. Ogni utente conta una volta.", "r4.h": "Niente furbizie", "r4.p": "Le tue azioni, gli account falsi o i salvataggi scambiati non contano.", "r5.h": "Vincono i primi 50", "r5.p": "Classifica in base a quando un tour arriva a 20. Un premio a persona: Steep Pro per la stagione 2026-2027, nessuna alternativa in denaro.", "r6.h": "Richiedilo via e-mail", "r6.p": "Scrivi a <a href=\"mailto:info@steepmap.eu?subject=2026%20contest\">info@steepmap.eu</a> con l'oggetto <b>&ldquo;2026 contest&rdquo;</b>, dall'e-mail del tuo account STEEP map, con un link al tuo tour. Nessuna e-mail, nessun premio.", "fine": "STEEP map può escludere le partecipazioni che violano queste regole o manipolano i contatori e può modificare o terminare la sfida se necessario. Domande? <a href=\"mailto:info@steepmap.eu\">info@steepmap.eu</a>", "fin.h": "Hai una linea da condividere?", "fin.p": "Pubblicala, passa parola e scia tutta la stagione con Pro.", "fin.mail": "Arrivato a 20? Scrivici", "ft.terms": "Termini di utilizzo", "ft.priv": "Informativa sulla privacy", "meta.title": "Sfida Steep Pro – STEEP map", "meta.desc": "Pubblica un bel tour su STEEP map entro il 15 gennaio 2027. Fallo aggiungere alla bucket list o segnare come fatto da 20 persone e vinci Steep Pro per la stagione 2026-2027. Solo i primi 50.", "og.title": "Sfida Steep Pro – pubblica un tour, vinci una stagione Pro", "og.desc": "Pubblica un bel tour entro il 15 gennaio 2027. 20 salvataggi o completamenti = Steep Pro per la stagione 2026-2027. Solo i primi 50."}, "es": {"nav.back": "&larr; Volver al sitio", "hero.pill": "Solo los 50 primeros", "hero.h1": "Publica una ruta. <span class=\"g\">Gana Steep Pro.</span>", "hero.lead": "Publica una gran ruta antes del 15 de enero de 2027. Cuando 20 personas la añadan a su bucket list o la marquen como hecha, ganas Steep Pro para toda la temporada 2026-2027.", "btn.open": "Abrir STEEP map", "hero.how": "Cómo funciona", "f1.l": "guardadas + hechas", "f2.l": "temporadas por ganar", "f3.n": "15 ene", "f3.l": "publicar antes de, 2027", "float.season": "temporada 2026-2027", "float.in": "ya estás dentro", "how.eb": "Cómo funciona", "how.h2": "Tres pasos. Nada más.", "s1.h": "Publica una gran ruta", "s1.p": "Crea una ruta nueva antes del 15 de enero de 2027, con buenas fotos y una buena descripción.", "s2.h": "Consigue que la hagan", "s2.p": "Amigos o desconocidos, da igual. Compártela y deja que la guarden o la repitan.", "s3.h": "Llega a 20, escríbenos", "s3.p": "Cuando 20 personas hayan añadido tu ruta a su bucket list o la hayan marcado como hecha, escríbenos y Steep Pro es tuyo.", "tr.eb": "Sigue tu cuenta", "tr.h2": "Bucket list + hechas = 20", "tr.p": "Abre tu ruta en la app. Los dos contadores bajo las fotos son lo único que importa, y los sumamos.", "c.done": "Hechas", "c.done2": "personas que la han esquiado", "c.bl": "Bucket list", "c.bl2": "personas que la han guardado", "tot.h": "Ya estás dentro", "tot.p": "15 + 5 = 20 es suficiente. Por encima de 20 es un extra.", "cap": "Ruta de ejemplo en la app", "foot": "<b>El reparto no importa.</b> Todas estas combinaciones alcanzan el objetivo:", "ru.eb": "Las reglas", "ru.h2": "La versión corta", "r1.h": "Publica a tiempo", "r1.p": "Entre el 13 de diciembre de 2026 y el 15 de enero de 2027. Las rutas anteriores no cuentan. Llega a 20 antes del 31 de marzo de 2027.", "r2.h": "Haz una buena ruta", "r2.p": "Cumple nuestros <a href=\"/legal/terms.html\">Términos de uso</a>, añade fotos atractivas y una descripción útil. Lo revisamos antes de conceder el premio.", "r3.h": "Cuentan los demás", "r3.p": "20 o más añadidos a la bucket list más marcas de hecha de otros usuarios. Cada usuario cuenta una vez.", "r4.h": "Sin trampas", "r4.p": "Tus propias acciones, las cuentas falsas o los guardados intercambiados no cuentan.", "r5.h": "Ganan los 50 primeros", "r5.p": "Se ordena por el momento en que una ruta llega a 20. Un premio por persona: Steep Pro para la temporada 2026-2027, sin alternativa en efectivo.", "r6.h": "Reclámalo por e-mail", "r6.p": "Escribe a <a href=\"mailto:info@steepmap.eu?subject=2026%20contest\">info@steepmap.eu</a> con el asunto <b>&ldquo;2026 contest&rdquo;</b>, desde el e-mail de tu cuenta de STEEP map y con un enlace a tu ruta. Sin e-mail, no hay premio.", "fine": "STEEP map puede descalificar participaciones que incumplan estas reglas o manipulen los contadores, y puede modificar o terminar el reto si es necesario. ¿Preguntas? <a href=\"mailto:info@steepmap.eu\">info@steepmap.eu</a>", "fin.h": "¿Tienes una línea que merezca compartirse?", "fin.p": "Publícala, corre la voz y esquía toda la temporada con Pro.", "fin.mail": "¿Has llegado a 20? Escríbenos", "ft.terms": "Términos de uso", "ft.priv": "Política de privacidad", "meta.title": "Reto Steep Pro – STEEP map", "meta.desc": "Publica una gran ruta en STEEP map antes del 15 de enero de 2027. Consigue que 20 personas la añadan a su bucket list o la marquen como hecha y gana Steep Pro para la temporada 2026-2027. Solo los 50 primeros.", "og.title": "Reto Steep Pro – publica una ruta, gana una temporada Pro", "og.desc": "Publica una gran ruta antes del 15 de enero de 2027. 20 guardados o completadas = Steep Pro para la temporada 2026-2027. Solo los 50 primeros."}, "ja": {"nav.back": "&larr; サイトに戻る", "hero.pill": "先着50名のみ", "hero.h1": "ツアーを公開して、<wbr><span class=\"g\">Steep Proを<wbr>手に入れよう。</span>", "hero.lead": "2027年1月15日までに素敵なツアーを公開しましょう。20人がバケットリストに追加するか完了にすると、2026-2027シーズンまるごとSteep Proがもらえます。", "btn.open": "STEEP mapを開く", "hero.how": "仕組みを見る", "f1.l": "保存 + 完了", "f2.l": "シーズン分を進呈", "f3.n": "1月15日", "f3.l": "公開の締切（2027年）", "float.season": "2026-2027シーズン", "float.in": "達成！", "how.eb": "仕組み", "how.h2": "たったの3ステップ。", "s1.h": "素敵なツアーを公開", "s1.p": "2027年1月15日までに新しいルートを作成。きれいな写真と分かりやすい説明を添えましょう。", "s2.h": "みんなに届ける", "s2.p": "友だちでも知らない人でもOK。共有して、保存や再訪してもらいましょう。", "s3.h": "20人達成でメール", "s3.p": "20人があなたのツアーをバケットリストに追加または完了にしたら、メールをください。Steep Proがあなたのものに。", "tr.eb": "カウントを確認", "tr.h2": "バケットリスト + 完了 = 20", "tr.p": "アプリで自分のツアーを開きます。写真の下の2つのカウンターが全て。この合計で判定します。", "c.done": "完了", "c.done2": "滑った人", "c.bl": "バケットリスト", "c.bl2": "保存した人", "tot.h": "達成！", "tot.p": "15 + 5 = 20 でOK。20を超えてももちろん大歓迎です。", "cap": "アプリ内のツアー例", "foot": "<b>内訳は問いません。</b>次のどの組み合わせでも達成です：", "ru.eb": "ルール", "ru.h2": "かんたんまとめ", "r1.h": "期限内に公開", "r1.p": "2026年12月13日から2027年1月15日までに公開。それ以前のツアーは対象外です。20人達成は2027年3月31日まで。", "r2.h": "良いツアーに", "r2.p": "<a href=\"/legal/terms.html\">利用規約</a>を守り、魅力的な写真と役立つ説明を添えてください。賞の付与前に確認します。", "r3.h": "カウントされるのは他の人", "r3.p": "他のユーザーによるバケットリスト追加と完了の合計が20以上。1人につき1回カウントします。", "r4.h": "自作自演はNG", "r4.p": "自分自身の操作、複数アカウント、保存の交換はカウントされません。", "r5.h": "先着50名", "r5.p": "ツアーが20に達した順。1人1つまで。2026-2027シーズンのSteep Proを進呈（現金での代替なし）。", "r6.h": "メールで申請", "r6.p": "<a href=\"mailto:info@steepmap.eu?subject=2026%20contest\">info@steepmap.eu</a> に、件名 <b>&ldquo;2026 contest&rdquo;</b> で、STEEP mapアカウントのメールアドレスからツアーのリンクを添えて送ってください。メールがなければ賞は付与されません。", "fine": "STEEP mapは、ルール違反やカウントの不正操作があった参加を失格とし、必要に応じてチャレンジを変更または終了することがあります。ご質問は <a href=\"mailto:info@steepmap.eu\">info@steepmap.eu</a> まで。", "fin.h": "シェアしたいラインはありますか？", "fin.p": "公開して、広めて、Proでシーズンを滑ろう。", "fin.mail": "20人達成？メールする", "ft.terms": "利用規約", "ft.priv": "プライバシーポリシー", "meta.title": "Steep Proチャレンジ – STEEP map", "meta.desc": "2027年1月15日までにSTEEP mapで素敵なツアーを公開。20人にバケットリスト追加または完了にしてもらうと、2026-2027シーズンのSteep Proが当たります。先着50名。", "og.title": "Steep Proチャレンジ – ツアーを公開してProシーズンを手に入れよう", "og.desc": "2027年1月15日までに素敵なツアーを公開。保存と完了で20人達成するとSteep Pro（2026-2027シーズン）。先着50名。"}};
+  function pick(){
+    try{ var s=localStorage.getItem('lang'); if(s&&SUPPORTED.indexOf(s)>=0) return s; }catch(e){}
+    var n=(navigator.language||'').slice(0,2).toLowerCase();
+    return SUPPORTED.indexOf(n)>=0?n:'en';
+  }
+  document.querySelectorAll('[data-i18n]').forEach(function(el){ el.__en=el.innerHTML; });
+  document.querySelectorAll('[data-i18n-content]').forEach(function(el){ el.__enC=el.getAttribute('content')||''; });
+  function apply(lang){
+    var cat=I18N[lang]||{};
+    document.documentElement.lang=lang;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k=el.getAttribute('data-i18n'); el.innerHTML=(k in cat)?cat[k]:el.__en;
+    });
+    document.querySelectorAll('[data-i18n-content]').forEach(function(el){
+      var k=el.getAttribute('data-i18n-content'); el.setAttribute('content',(k in cat)?cat[k]:el.__enC);
+    });
+    var sel=document.getElementById('langSelect'); if(sel) sel.value=lang;
+  }
+  apply(pick());
+  var sel=document.getElementById('langSelect');
+  if(sel) sel.addEventListener('change',function(){
+    try{ localStorage.setItem('lang',sel.value); }catch(e){}
+    apply(sel.value);
+  });
+})();
+</script>
 </body>
 </html>
