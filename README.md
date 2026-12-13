@@ -10,7 +10,8 @@ The whole public presence (marketing + legal) lives here and is served from one 
 
 ```
 .
-├── index.html              # Marketing landing page (the homepage)
+├── index.html              # Marketing landing page (the homepage, incl. Steep Pro Challenge popup)
+├── steep-pro-challenge.html # Steep Pro Challenge promo page + short rules
 └── legal/
     ├── privacy.html        # Privacy Policy
     └── delete-account.html # Account & Data Deletion (required by the app stores)
@@ -26,6 +27,7 @@ Suggested URLs once deployed:
 | Page | Path |
 |------|------|
 | Home | `/` |
+| Steep Pro Challenge | `/steep-pro-challenge.html` |
 | Privacy policy | `/legal/privacy.html` |
 | Delete account | `/legal/delete-account.html` |
 

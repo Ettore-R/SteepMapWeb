@@ -457,6 +457,26 @@
   @media(max-width:760px){footer .cols{grid-template-columns:1fr 1fr}}
   @media(max-width:440px){footer .cols{grid-template-columns:1fr;gap:28px}}
 
+  /* ---------- STEEP PRO CHALLENGE ---------- */
+  header.nav nav.links a.nav-promo,header.nav.scrolled nav.links a.nav-promo{color:var(--sun)}
+  header.nav.scrolled nav.links a.nav-promo{color:var(--sun-2)}
+  footer a.foot-promo{color:var(--sun)}
+  .modal.promo{max-width:430px;padding:34px 28px 28px;text-align:center;overflow:hidden}
+  .modal.promo::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 50% at 50% 0%,rgba(255,138,76,.28),transparent 70%)}
+  .modal.promo > *{position:relative}
+  .promo-pill{display:inline-flex;align-items:center;gap:.45rem;background:linear-gradient(135deg,var(--sun),var(--sun-2));color:#3a1200;font-weight:800;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;padding:.45rem .95rem;border-radius:999px}
+  .promo-pill svg{width:14px;height:14px}
+  .modal.promo h3{font-size:1.7rem;line-height:1.12;margin-top:1.1rem}
+  .modal.promo h3 span{background:linear-gradient(120deg,#bfe0ff,#7cc0ff 55%,#ffb488);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .modal.promo > p{margin-top:.9rem}
+  .promo-stats{display:flex;justify-content:center;gap:10px;margin-top:1.3rem}
+  .promo-stats div{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:.6rem .4rem}
+  .promo-stats b{display:block;font-family:"Sora";font-size:1.25rem;line-height:1.1}
+  .promo-stats span{font-size:.72rem;color:rgba(255,255,255,.65)}
+  .promo-cta{display:flex;width:100%;margin-top:1.4rem}
+  .promo-later{display:inline-block;margin-top:.9rem;background:none;border:0;color:rgba(255,255,255,.6);font:inherit;font-size:.88rem;cursor:pointer;text-decoration:underline}
+  .promo-later:hover{color:#fff}
+
   /* ---------- GET-APP MODAL ---------- */
   .modal-back{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(6,12,22,.72);backdrop-filter:blur(6px);opacity:0;transition:opacity .3s var(--ease)}
   .modal-back.open{display:flex;opacity:1}
@@ -646,11 +666,13 @@
 
   /* Medium screens: tighter spacing so the whole bar still fits (the logo must not shrink) */
   @media(max-width:1100px){ nav.links{gap:1.1rem} }
-  /* The five text links live in .nav-items: inline on desktop; on small screens they
+  /* The six text links live in .nav-items: inline on desktop; on small screens they
      become a panel under the bar (tapping the logo), so the language picker and the
      "Get the app" button never move. */
   .nav-items{display:contents}
-  @media(max-width:820px){
+  nav.links .nav-items a{white-space:nowrap}
+  @media(max-width:1240px){ nav.links{gap:.95rem} nav.links .nav-items a{font-size:.88rem} }
+  @media(max-width:1100px){
     .nav-items{position:absolute;top:100%;left:0;right:0;display:flex;flex-direction:column;align-items:stretch;
       padding:6px 0 14px;background:rgba(10,20,32,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
       box-shadow:0 18px 30px -18px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:translateY(-10px);
@@ -686,6 +708,7 @@
       <a href="#overlays" data-i18n="nav.pro">Pro Features</a>
       <a href="#about" data-i18n="nav.about">About us</a>
       <a href="#" data-open-featured data-i18n="nav.featured">Featured tours</a>
+      <a class="nav-promo" href="/steep-pro-challenge.html" data-i18n="nav.challenge">Pro Challenge</a>
       </div>
       <label class="lang-switch" aria-label="Language">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20"/></svg>
@@ -1096,6 +1119,23 @@
   </div>
 </div>
 
+<!-- ============ STEEP PRO CHALLENGE POPUP ============ -->
+<div class="modal-back" id="promoModal" role="dialog" aria-modal="true" aria-labelledby="promoTitle">
+  <div class="modal promo">
+    <button class="x" data-close aria-label="Close" data-i18n-aria="modal.close">&times;</button>
+    <span class="promo-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg><span data-i18n="promo.eyebrow">Steep Pro Challenge</span></span>
+    <h3 id="promoTitle" data-i18n="promo.title">Publish a tour. <span>Win Steep Pro.</span></h3>
+    <p data-i18n="promo.body">Publish a great tour by 15 January 2027. When 20 people save it or ski it, you get Steep Pro for the 2026-2027 season. First 50 only.</p>
+    <div class="promo-stats">
+      <div><b>20</b><span data-i18n="promo.s1">saves + done</span></div>
+      <div><b>50</b><span data-i18n="promo.s2">winners</span></div>
+      <div><b>15 Jan</b><span data-i18n="promo.s3">deadline</span></div>
+    </div>
+    <a class="btn btn-sun promo-cta" href="/steep-pro-challenge.html" data-i18n="promo.cta">See how it works</a>
+    <button class="promo-later" data-close data-i18n="promo.later">Maybe later</button>
+  </div>
+</div>
+
 <!-- ============ FOOTER ============ -->
 <footer>
   <div class="cols">
@@ -1121,6 +1161,7 @@
       <a href="#" data-open-featured data-i18n="nav.featured">Featured tours</a>
       <a href="#overlays" data-i18n="nav.pro">Pro Features</a>
       <a href="#about" data-i18n="nav.about">About us</a>
+      <a class="foot-promo" href="/steep-pro-challenge.html" data-i18n="nav.challenge">Pro Challenge</a>
       <a href="#get" data-i18n="nav.getapp">Get the app</a>
     </div>
     <div>
@@ -1389,6 +1430,15 @@
       'nav.about': `Über uns`,
       'nav.featured': `Ausgewählte Touren`,
       'nav.getapp': `App holen`,
+      'nav.challenge': `Pro-Challenge`,
+      'promo.eyebrow': `Steep-Pro-Challenge`,
+      'promo.title': `Teile eine Tour. <span>Gewinne Steep Pro.</span>`,
+      'promo.body': `Veröffentliche bis zum 15. Januar 2027 eine tolle Tour. Sobald 20 Leute sie auf die Bucket-List setzen oder als erledigt markieren, bekommst du Steep Pro für die Saison 2026-2027. Nur für die ersten 50.`,
+      'promo.s1': `Bucket-List + erledigt`,
+      'promo.s2': `Gewinner`,
+      'promo.s3': `Frist`,
+      'promo.cta': `So funktioniert's`,
+      'promo.later': `Vielleicht später`,
       'hero.eyebrow': `Das Backcountry, deine Karte`,
       'hero.h1': `Finde deine nächste Line<br><span class="g">im freien Gelände.</span>`,
       'hero.lead': `Entdecke neue Skitouren, sammle deine nächsten Abenteuer auf deiner persönlichen Bucket List, wiederhole die Lines deiner Freunde und erkunde die beeindruckende Karte.`,
@@ -1520,6 +1570,15 @@
       'nav.about': `À propos`,
       'nav.featured': `Sorties en vedette`,
       'nav.getapp': `Obtenir l'appli`,
+      'nav.challenge': `Défi Pro`,
+      'promo.eyebrow': `Défi Steep Pro`,
+      'promo.title': `Publiez une sortie. <span>Gagnez Steep Pro.</span>`,
+      'promo.body': `Publiez une belle sortie avant le 15 janvier 2027. Quand 20 personnes l'ajoutent à leur bucket list ou la marquent comme faite, vous gagnez Steep Pro pour la saison 2026-2027. Pour les 50 premiers seulement.`,
+      'promo.s1': `bucket list + faites`,
+      'promo.s2': `gagnants`,
+      'promo.s3': `date limite`,
+      'promo.cta': `Comment ça marche`,
+      'promo.later': `Plus tard`,
       'hero.eyebrow': `Le backcountry, cartographié`,
       'hero.h1': `Trouvez votre prochaine ligne<br><span class="g">dans le backcountry.</span>`,
       'hero.lead': `Découvrez de nouvelles randos à ski, gardez une liste des descentes dont vous rêvez, refaites les lignes de vos amis et explorez la carte du backcountry la plus impressionnante.`,
@@ -1649,6 +1708,15 @@
       'nav.about': `Chi siamo`,
       'nav.featured': `Tour in evidenza`,
       'nav.getapp': `Scarica l'app`,
+      'nav.challenge': `Sfida Pro`,
+      'promo.eyebrow': `Sfida Steep Pro`,
+      'promo.title': `Pubblica un tour. <span>Vinci Steep Pro.</span>`,
+      'promo.body': `Pubblica un bel tour entro il 15 gennaio 2027. Quando 20 persone lo aggiungono alla bucket list o lo segnano come fatto, ottieni Steep Pro per la stagione 2026-2027. Solo per i primi 50.`,
+      'promo.s1': `bucket list + fatti`,
+      'promo.s2': `vincitori`,
+      'promo.s3': `scadenza`,
+      'promo.cta': `Scopri come funziona`,
+      'promo.later': `Più tardi`,
       'hero.eyebrow': `Il backcountry, mappato`,
       'hero.h1': `Trova la tua prossima linea<br><span class="g">nel backcountry.</span>`,
       'hero.lead': `Scopri nuove gite scialpinistiche, tieni una lista dei desideri delle discese che sogni, ripeti le linee dei tuoi amici ed esplora la mappa del backcountry più straordinaria.`,
@@ -1778,6 +1846,15 @@
       'nav.about': `Quiénes somos`,
       'nav.featured': `Rutas destacadas`,
       'nav.getapp': `Descargar la app`,
+      'nav.challenge': `Reto Pro`,
+      'promo.eyebrow': `Reto Steep Pro`,
+      'promo.title': `Publica una ruta. <span>Gana Steep Pro.</span>`,
+      'promo.body': `Publica una gran ruta antes del 15 de enero de 2027. Cuando 20 personas la añadan a su bucket list o la marquen como hecha, ganas Steep Pro para la temporada 2026-2027. Solo para los 50 primeros.`,
+      'promo.s1': `bucket list + hechas`,
+      'promo.s2': `ganadores`,
+      'promo.s3': `fecha límite`,
+      'promo.cta': `Cómo funciona`,
+      'promo.later': `Quizá luego`,
       'hero.eyebrow': `El backcountry, cartografiado`,
       'hero.h1': `Encuentra tu próxima línea<br><span class="g">en el backcountry.</span>`,
       'hero.lead': `Descubre nuevas rutas de esquí, guarda una lista de deseos de los descensos que sueñas, repite las líneas que han esquiado tus amigos y explora el mapa de backcountry más asombroso.`,
@@ -1907,6 +1984,15 @@
       'nav.about': `私たちについて`,
       'nav.featured': `注目のツアー`,
       'nav.getapp': `アプリを入手`,
+      'nav.challenge': `Proチャレンジ`,
+      'promo.eyebrow': `Steep Proチャレンジ`,
+      'promo.title': `ツアーを公開して、<span>Steep Proを手に入れよう。</span>`,
+      'promo.body': `2027年1月15日までに素敵なツアーを公開し、20人がバケットリストに追加するか完了にすると、2026-2027シーズンのSteep Proをプレゼント。先着50名様。`,
+      'promo.s1': `バケットリスト＋完了`,
+      'promo.s2': `当選者`,
+      'promo.s3': `締切`,
+      'promo.cta': `詳しく見る`,
+      'promo.later': `あとで`,
       'hero.eyebrow': `バックカントリーをマップに`,
       'hero.h1': `次のラインを見つけよう<br><span class="g">バックカントリーで。</span>`,
       'hero.lead': `新しいスキーツアーを発見し、夢の滑降をバケットリストに残し、友だちが滑ったラインを再挑戦し、最も驚くべきバックカントリーマップを探索しよう。`,
@@ -2398,7 +2484,7 @@
   var brand = nav && nav.querySelector('a.brand');
   if (!brand) return;
   brand.addEventListener('click', function(e){
-    if (window.innerWidth <= 820){ e.preventDefault(); nav.classList.toggle('menu-open'); }
+    if (window.innerWidth <= 1100){ e.preventDefault(); nav.classList.toggle('menu-open'); }
   });
   document.addEventListener('click', function(e){
     if (!nav.classList.contains('menu-open')) return;
@@ -2407,5 +2493,38 @@
 })();
 </script>
 <script src="/media/js/featured-modal.js" defer></script>
+<script>
+/* Steep Pro Challenge popup: shown once per visitor, from their 2nd visit, only until the challenge closes
+   (publish deadline 15 Jan 2027), never on top of another open dialog. */
+(function(){
+  var KEY='steepPromo2026', END=new Date('2027-01-16T00:00:00+01:00');
+  var m=document.getElementById('promoModal'); if(!m) return;
+  if(new Date()>=END) return;
+  try{ if(localStorage.getItem(KEY)) return; }catch(e){}
+  /* Only from the 2nd visit on: count one visit per browser session (reloads and
+     page changes inside the same session don't count). No storage = no popup. */
+  try{
+    var VK='steepPromoVisits', n=parseInt(localStorage.getItem(VK)||'0',10)||0;
+    if(!sessionStorage.getItem(VK)){ n++; localStorage.setItem(VK,String(n)); sessionStorage.setItem(VK,'1'); }
+    if(n<2) return;
+  }catch(e){ return; }
+  var last=null;
+  function open(){
+    if(document.querySelector('.modal-back.open,.feat-back.open')) return;
+    last=document.activeElement; m.classList.add('open'); document.body.style.overflow='hidden';
+    var c=m.querySelector('.promo-cta'); if(c) c.focus();
+  }
+  function close(){
+    m.classList.remove('open'); document.body.style.overflow='';
+    try{ localStorage.setItem(KEY,String(Date.now())); }catch(e){}
+    if(last&&last.focus) last.focus();
+  }
+  m.addEventListener('click',function(e){ if(e.target===m) close(); });
+  m.querySelectorAll('[data-close]').forEach(function(b){ b.addEventListener('click',close); });
+  m.querySelector('.promo-cta').addEventListener('click',function(){ try{ localStorage.setItem(KEY,String(Date.now())); }catch(e){} });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&m.classList.contains('open')) close(); });
+  setTimeout(open,4000);
+})();
+</script>
 </body>
 </html>

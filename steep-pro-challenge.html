@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Steep Pro Challenge - STEEP map</title>
+<meta name="description" content="Publish a great tour on STEEP map by 15 January 2027. Get 20 people to bucket-list it or tick it off and win Steep Pro for the 2026-2027 season. First 50 only." />
+<meta name="theme-color" content="#0a1420" />
+<link rel="canonical" href="https://steepmap.eu/steep-pro-challenge.html" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="STEEP map" />
+<meta property="og:url" content="https://steepmap.eu/steep-pro-challenge.html" />
+<meta property="og:title" content="Steep Pro Challenge - publish a tour, win a season of Pro" />
+<meta property="og:description" content="Publish a great tour by 15 January 2027. 20 saves or completions = Steep Pro for the 2026-2027 season. First 50 only." />
+<meta property="og:image" content="https://steepmap.eu/media/brand/og-cover.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="icon" type="image/svg+xml" href="/media/brand/icon.svg?v=2" />
+<link rel="apple-touch-icon" href="/media/brand/apple-touch-icon.png?v=2" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --blue:#3b82f6; --blue-600:#2563eb; --blue-300:#93c5fd;
+    --navy:#0a1420; --navy-2:#0e1c2e; --ink:#0b1622; --slate:#5b6b7d;
+    --snow:#f6f8fb; --cloud:#eef2f7; --line:rgba(16,32,52,.10);
+    --sun:#ff8a4c; --sun-2:#ff6a3d;
+    --glow:0 24px 60px -24px rgba(11,34,66,.45);
+    --radius:22px; --maxw:1120px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{margin:0;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--snow);-webkit-font-smoothing:antialiased;line-height:1.6;overflow-x:hidden}
+  h1,h2,h3{font-family:"Sora","Inter",sans-serif;line-height:1.1;letter-spacing:-.02em;margin:0}
+  p{margin:0}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-600)}
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--blue);border-radius:2px}
+  .on-dark .eyebrow{color:var(--blue-300)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;font-weight:700;font-size:1rem;padding:.95rem 1.6rem;border-radius:999px;border:0;cursor:pointer;
+    transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s}
+  .btn svg{width:18px;height:18px}
+  .btn-sun{background:linear-gradient(135deg,var(--sun),var(--sun-2));color:#3a1200;box-shadow:0 14px 30px -10px rgba(255,106,61,.55)}
+  .btn-sun:hover{transform:translateY(-3px);box-shadow:0 22px 44px -12px rgba(255,106,61,.65)}
+  .btn-ghost{background:rgba(255,255,255,.10);color:#fff;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px)}
+  .btn-ghost:hover{background:rgba(255,255,255,.2);transform:translateY(-3px)}
+  .ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+  /* ---------- nav ---------- */
+  header.nav{position:absolute;top:0;left:0;right:0;z-index:50}
+  header.nav .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px;max-width:var(--maxw);margin:0 auto}
+  .brand{display:flex;align-items:center;gap:.6rem;font-family:"Sora";font-weight:800;font-size:1.15rem;color:#fff}
+  .brand .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#1e2e53,#142142);display:grid;place-items:center;box-shadow:0 8px 18px -6px rgba(20,33,66,.7)}
+  .brand .mark img{width:22px;height:auto}
+  .brand .wm{letter-spacing:.03em}
+  .brand .wm-sub{font-weight:500;font-size:.62em;letter-spacing:.05em;opacity:.62;margin-left:.3em}
+  .nav-back{font-weight:600;font-size:.92rem;color:rgba(255,255,255,.85)}
+  .nav-back:hover{color:#fff}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;color:#fff;padding:140px 0 120px;overflow:hidden;background:var(--navy)}
+  .hero::before{content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(60% 80% at 82% 20%,rgba(59,130,246,.42),transparent 62%),
+      radial-gradient(45% 55% at 5% 105%,rgba(255,138,76,.26),transparent 60%),
+      linear-gradient(180deg,#0e1c2e 0%,#0a1420 100%)}
+  .hero::after{content:"";position:absolute;inset:0;opacity:.9;pointer-events:none;
+    background:
+      repeating-radial-gradient(ellipse 60% 40% at 78% 38%,transparent 0 26px,rgba(147,197,253,.07) 26px 27px),
+      repeating-radial-gradient(ellipse 50% 70% at 12% 95%,transparent 0 30px,rgba(255,138,76,.06) 30px 31px)}
+  .hero .wrap{position:relative;z-index:1}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .pill{display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,var(--sun),var(--sun-2));color:#3a1200;font-weight:800;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;padding:.5rem 1.05rem;border-radius:999px}
+  .hero h1{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:800;letter-spacing:-.03em;margin:1.3rem 0 0;max-width:12ch;text-wrap:balance}
+  .hero h1 .g{background:linear-gradient(120deg,#bfe0ff,#7cc0ff 55%,#ffb488);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{font-size:clamp(1.05rem,1.6vw,1.28rem);color:rgba(255,255,255,.88);max-width:34ch;margin-top:1.3rem}
+  .hero .cta-row{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:2rem}
+  .facts{display:flex;gap:12px;margin-top:2.6rem;flex-wrap:wrap}
+  .fact{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);border-radius:16px;padding:.9rem 1.2rem;min-width:130px}
+  .fact .num{font-family:"Sora";font-weight:800;font-size:1.5rem;line-height:1}
+  .fact .lbl{font-size:.78rem;color:rgba(255,255,255,.68);margin-top:.4rem;letter-spacing:.02em}
+
+  .hero-phone{position:relative;justify-self:center;width:min(300px,70vw)}
+  .hero-phone .device{transform:rotate(4deg);transition:transform .6s var(--ease);background:#0b1622;border-radius:42px;padding:11px;
+    box-shadow:0 50px 90px -30px rgba(0,0,0,.8),0 0 0 2px rgba(255,255,255,.06) inset,0 0 0 8px rgba(10,20,32,.5);border:1px solid rgba(255,255,255,.08)}
+  .hero-phone:hover .device{transform:rotate(0)}
+  .hero-phone .device img{border-radius:32px;width:100%;aspect-ratio:722/1565;object-fit:cover}
+  .float{position:absolute;display:flex;align-items:center;gap:.6rem;background:rgba(255,255,255,.96);color:var(--ink);border-radius:16px;padding:.7rem 1rem;box-shadow:0 24px 50px -20px rgba(0,0,0,.6);font-weight:700;font-size:.9rem;white-space:nowrap}
+  .float .ib{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:1.05rem}
+  .float small{display:block;font-weight:500;font-size:.72rem;color:var(--slate);line-height:1.2}
+  .float.f1{left:-64px;top:22%}
+  .float.f1 .ib{background:linear-gradient(135deg,var(--sun),var(--sun-2))}
+  .float.f2{right:-40px;bottom:16%}
+  .float.f2 .ib{background:linear-gradient(135deg,var(--blue),var(--blue-600))}
+  @media(max-width:940px){.hero-grid{grid-template-columns:1fr}.hero-phone{display:none}.hero{padding:120px 0 90px}}
+
+  section.block{padding:100px 0}
+  .sec-head{max-width:640px;margin:0 auto 56px;text-align:center}
+  .sec-head h2{font-size:clamp(1.9rem,3.8vw,2.8rem);font-weight:800;margin-top:1rem}
+  .sec-head p{font-size:1.1rem;color:var(--slate);margin-top:1rem}
+  .on-dark .sec-head p{color:rgba(255,255,255,.7)}
+
+  /* ---------- steps ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative}
+  .steps::before{content:"";position:absolute;left:16%;right:16%;top:58px;border-top:2px dashed rgba(59,130,246,.35)}
+  .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px 32px;box-shadow:var(--glow);position:relative;text-align:center;transition:transform .3s var(--ease)}
+  .step:hover{transform:translateY(-6px)}
+  .step .badge{width:56px;height:56px;margin:0 auto 1.2rem;border-radius:18px;background:linear-gradient(135deg,var(--blue),var(--blue-600));color:#fff;display:grid;place-items:center;font-size:1.5rem;box-shadow:0 14px 26px -10px rgba(37,99,235,.6);position:relative}
+  .step .badge i{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;background:var(--sun-2);color:#3a1200;font:800 .72rem "Sora";font-style:normal;display:grid;place-items:center;border:2px solid #fff}
+  .step h3{font-size:1.2rem;margin-bottom:.55rem}
+  .step p{color:var(--slate);font-size:.97rem}
+  @media(max-width:820px){.steps{grid-template-columns:1fr}.steps::before{display:none}}
+
+  /* ---------- track your count ---------- */
+  .track{position:relative;background:var(--navy);color:#fff;overflow:hidden}
+  .track::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(50% 50% at 50% 55%,rgba(59,130,246,.32),transparent 70%),
+    radial-gradient(40% 40% at 90% 0%,rgba(255,138,76,.16),transparent 70%)}
+  .track .wrap{position:relative}
+  .stage{width:min(290px,78vw);margin:0 auto}
+  .frame-box{position:relative}
+  .frame{position:relative;border-radius:40px;background:#0b1622;padding:9px;border:1px solid rgba(255,255,255,.1);box-shadow:0 60px 100px -30px rgba(0,0,0,.85),0 0 0 7px rgba(255,255,255,.04)}
+  .frame img{border-radius:32px;width:100%;aspect-ratio:984/2132;object-fit:cover}
+  .ring{position:absolute;left:6%;right:6%;top:60.9%;height:5.9%;border:3px solid var(--sun-2);border-radius:14px;
+    box-shadow:0 0 0 6px rgba(255,138,76,.22),0 0 40px rgba(255,138,76,.5);animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 10px rgba(255,138,76,.1),0 0 56px rgba(255,138,76,.65)}}
+  @media(prefers-reduced-motion:reduce){.ring{animation:none}}
+  .side{position:absolute;top:63.9%;transform:translateY(-50%);width:280px}
+  .side.left{right:calc(100% + 64px)}
+  .side.right{left:calc(100% + 64px)}
+  .side::after{content:"";position:absolute;top:50%;width:64px;border-top:2px dashed rgba(255,138,76,.8)}
+  .side.left::after{left:100%}
+  .side.right::after{right:100%}
+  .count{display:flex;align-items:center;gap:1rem;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);border-radius:20px;padding:1rem 1.2rem}
+  .count .ib{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:1.5rem;color:#fff;flex:none;background:linear-gradient(135deg,var(--blue),var(--blue-600))}
+  .count .n{font:800 2.1rem/1 "Sora"}
+  .count .t{font-size:.88rem;color:rgba(255,255,255,.72);line-height:1.3;margin-top:.15rem}
+  .count .t b{color:#fff;display:block;font-size:.95rem}
+  .plus{display:grid;place-items:center;width:30px;height:30px;margin:-6px auto;position:relative;z-index:1;border-radius:50%;background:var(--navy);border:1px solid rgba(255,255,255,.2);font-weight:800}
+  .total{text-align:center;background:linear-gradient(160deg,rgba(255,138,76,.22),rgba(255,106,61,.08));border:1px solid rgba(255,138,76,.5);border-radius:24px;padding:1.6rem 1.4rem}
+  .total .gauge{position:relative;width:132px;height:132px;margin:0 auto 1rem}
+  .total .gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .total .gauge .bg{stroke:rgba(255,255,255,.14)}
+  .total .gauge .fg{stroke:url(#g)}
+  .total .gauge b{position:absolute;inset:0;display:grid;place-items:center;font:800 2.6rem "Sora"}
+  .total h3{font-size:1.2rem}
+  .total p{font-size:.88rem;color:rgba(255,255,255,.75);margin-top:.4rem}
+  .cap{text-align:center;font-size:.82rem;color:rgba(255,255,255,.6);margin-top:1.1rem}
+  .track-foot{margin-top:56px;text-align:center;color:rgba(255,255,255,.8);font-size:1.02rem}
+  .track-foot b{color:#fff}
+  .track-foot .chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+  .track-foot .chips span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:.4rem 1rem;font-size:.9rem}
+  .track-foot .chips span::before{content:"✓ ";color:#6fe0ae}
+  @media(max-width:1020px){
+    .frame-box{display:flex;flex-direction:column;align-items:stretch}
+    .frame{order:1}
+    .side{position:static;transform:none;width:100%;margin-top:22px}
+    .side.left{order:2}.side.right{order:3}
+    .side::after{display:none}
+  }
+
+  /* ---------- rules ---------- */
+  .rule-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .rule{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;box-shadow:var(--glow);transition:transform .3s var(--ease)}
+  .rule:hover{transform:translateY(-4px)}
+  .rule .ri{width:46px;height:46px;border-radius:14px;background:#eaf1ff;color:var(--blue-600);display:grid;place-items:center;font-size:1.35rem;margin-bottom:1rem}
+  .rule h3{font-size:1.05rem;margin-bottom:.45rem}
+  .rule p{font-size:.93rem;color:var(--slate)}
+  .rule p a{color:var(--blue-600);font-weight:600;text-decoration:underline}
+  .rule.hot{background:linear-gradient(160deg,#fff4ec,#fff);border-color:rgba(255,138,76,.55)}
+  .rule.hot .ri{background:linear-gradient(135deg,var(--sun),var(--sun-2));color:#3a1200}
+  .rule.hot p b{color:var(--ink)}
+  .fine{max-width:720px;margin:2rem auto 0;text-align:center;font-size:.85rem;color:var(--slate)}
+  .fine a{text-decoration:underline}
+  @media(max-width:900px){.rule-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:600px){.rule-grid{grid-template-columns:1fr}}
+
+  /* ---------- final ---------- */
+  .final{position:relative;background:var(--navy);color:#fff;text-align:center;padding:96px 0;overflow:hidden}
+  .final::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(50% 90% at 50% 120%,rgba(255,138,76,.35),transparent 70%),
+    radial-gradient(50% 70% at 50% -10%,rgba(59,130,246,.35),transparent 70%)}
+  .final .wrap{position:relative}
+  .final h2{font-size:clamp(1.9rem,3.8vw,2.8rem);font-weight:800}
+  .final p{color:rgba(255,255,255,.75);margin:1rem auto 2rem;max-width:44ch}
+  .final .row{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap}
+
+  footer{background:var(--ink);color:rgba(255,255,255,.7);padding:30px 24px;font-size:.85rem}
+  footer .in{max-width:var(--maxw);margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer a{color:rgba(255,255,255,.75)} footer a:hover{color:#fff}
+  footer .links{display:flex;gap:1.4rem}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></symbol>
+    <symbol id="i-done" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="bar">
+    <a class="brand" href="/">
+      <span class="mark"><img src="/media/brand/mark.svg" alt="" /></span>
+      <span class="wm">STEEP<span class="wm-sub">map</span></span>
+    </a>
+    <a class="nav-back" href="/">&larr; Back to site</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill"><svg class="ic" width="14" height="14"><use href="#i-trophy"/></svg>First 50 only</span>
+      <h1>Publish a tour. <span class="g">Win Steep Pro.</span></h1>
+      <p class="lead">Share a great tour by 15 January 2027. When 20 people save it or ski it, you get Steep Pro for the whole 2026-2027 season.</p>
+      <div class="cta-row">
+        <a class="btn btn-sun" href="https://app.steepmap.eu/">Open STEEP map</a>
+        <a class="btn btn-ghost" href="#how">How it works</a>
+      </div>
+      <div class="facts">
+        <div class="fact"><div class="num">20</div><div class="lbl">saves + completions</div></div>
+        <div class="fact"><div class="num">50</div><div class="lbl">seasons to win</div></div>
+        <div class="fact"><div class="num">15 Jan</div><div class="lbl">publish by, 2027</div></div>
+      </div>
+    </div>
+    <div class="hero-phone">
+      <div class="device"><img src="/media/app/app_14.jpg" alt="STEEP map slope overlay" /></div>
+      <div class="float f1"><span class="ib"><svg class="ic"><use href="#i-trophy"/></svg></span><span>Steep Pro<small>2026-2027 season</small></span></div>
+      <div class="float f2"><span class="ib"><svg class="ic"><use href="#i-users"/></svg></span><span>20 / 20<small>you're in</small></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW ============ -->
+<section class="block" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">How it works</span>
+      <h2>Three steps. That's it.</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="badge"><svg class="ic"><use href="#i-pen"/></svg><i>1</i></div><h3>Publish a great tour</h3><p>Create a new route by 15 January 2027, with nice photos and a good description.</p></div>
+      <div class="step"><div class="badge"><svg class="ic"><use href="#i-share"/></svg><i>2</i></div><h3>Get people on it</h3><p>Friends or strangers, it doesn't matter. Share it and let them save or repeat it.</p></div>
+      <div class="step"><div class="badge"><svg class="ic"><use href="#i-mail"/></svg><i>3</i></div><h3>Reach 20, email us</h3><p>When 20 people have bucket-listed or ticked your tour, email us and Steep Pro is yours.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRACK ============ -->
+<section class="block track on-dark" id="track">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Track your count</span>
+      <h2>Bucket list + done = 20</h2>
+      <p>Open your tour in the app. The two counters under the photos are all that matters, and we add them together.</p>
+    </div>
+
+    <div class="stage">
+      <div class="frame-box">
+        <div class="side left">
+          <div class="count"><span class="ib"><svg class="ic"><use href="#i-done"/></svg></span><div><div class="n">15</div><div class="t"><b>Done</b>people who skied it</div></div></div>
+          <div class="plus">+</div>
+          <div class="count"><span class="ib"><svg class="ic"><use href="#i-bookmark"/></svg></span><div><div class="n">5</div><div class="t"><b>Bucket list</b>people who saved it</div></div></div>
+        </div>
+        <div class="frame">
+          <img src="/media/app/challenge-example.webp" alt="A tour in STEEP map showing 15 done and 5 on bucket lists" loading="lazy" />
+          <span class="ring"></span>
+        </div>
+        <div class="side right">
+          <div class="total">
+            <div class="gauge">
+              <svg viewBox="0 0 120 120"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a4c"/><stop offset="1" stop-color="#ff6a3d"/></linearGradient></defs>
+                <circle class="bg" cx="60" cy="60" r="52" fill="none" stroke-width="10"/>
+                <circle class="fg" cx="60" cy="60" r="52" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg>
+              <b>20</b>
+            </div>
+            <h3>You're in</h3>
+            <p>15 + 5 = 20 is enough. Anything above 20 is a bonus.</p>
+          </div>
+        </div>
+      </div>
+      <div class="cap">Example tour in the app</div>
+    </div>
+
+    <div class="track-foot">
+      <b>The split doesn't matter.</b> All of these reach the target:
+      <div class="chips"><span>20 + 0</span><span>10 + 10</span><span>0 + 20</span><span>7 + 13</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RULES ============ -->
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">The rules</span>
+      <h2>The short version</h2>
+    </div>
+    <div class="rule-grid">
+      <div class="rule"><div class="ri"><svg class="ic"><use href="#i-cal"/></svg></div><h3>Publish in time</h3><p>Between 13 December 2026 and 15 January 2027. Older tours don't count. Reach 20 by 31 March 2027.</p></div>
+      <div class="rule"><div class="ri"><svg class="ic"><use href="#i-cam"/></svg></div><h3>Make it a good tour</h3><p>Follow our <a href="/legal/terms.html">Terms of Use</a>, add appealing photos and a helpful description. We check before awarding.</p></div>
+      <div class="rule"><div class="ri"><svg class="ic"><use href="#i-users"/></svg></div><h3>Other people count</h3><p>20 or more bucket-list adds plus done flags from other users. Each user counts once.</p></div>
+      <div class="rule"><div class="ri"><svg class="ic"><use href="#i-shield"/></svg></div><h3>No self-help</h3><p>Your own actions, fake accounts or swapped saves don't count.</p></div>
+      <div class="rule"><div class="ri"><svg class="ic"><use href="#i-trophy"/></svg></div><h3>First 50 win</h3><p>Ranked by when a tour hits 20. One prize per person: Steep Pro for the 2026-2027 season, no cash alternative.</p></div>
+      <div class="rule hot"><div class="ri"><svg class="ic"><use href="#i-mail"/></svg></div><h3>Claim it by email</h3><p>Write to <a href="mailto:info@steepmap.eu?subject=2026%20contest">info@steepmap.eu</a> with the subject <b>&ldquo;2026 contest&rdquo;</b>, from your STEEP map account email, with a link to your tour. No email, no prize.</p></div>
+    </div>
+    <p class="fine">STEEP map may disqualify entries that break these rules or manipulate the counts, and may change or end the challenge if needed. Questions? <a href="mailto:info@steepmap.eu">info@steepmap.eu</a></p>
+  </div>
+</section>
+
+<!-- ============ FINAL ============ -->
+<section class="final">
+  <div class="wrap">
+    <h2>Got a line worth sharing?</h2>
+    <p>Publish it, spread the word, and ski the season with Pro.</p>
+    <div class="row">
+      <a class="btn btn-sun" href="https://app.steepmap.eu/">Open STEEP map</a>
+      <a class="btn btn-ghost" href="mailto:info@steepmap.eu?subject=2026%20contest"><svg class="ic"><use href="#i-mail"/></svg>Reached 20? Email us</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="in">
+    <span>&copy; <span id="year"></span> STEEP map &middot; Ettore Rasca</span>
+    <span class="links"><a href="/legal/terms.html">Terms of use</a><a href="/legal/privacy.html">Privacy policy</a></span>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
