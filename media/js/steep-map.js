@@ -15,7 +15,6 @@ const PMTILES_VER   = '4.4.1';
 const CONTOUR_VER   = '0.1.0';
 const BASEMAPS_VER  = '5.7.2';
 
-const MAPTILER_KEY  = 'AqG3rk38fvtjAxeX1cJD';
 const STEEP_R2_BASE = 'https://cdn.steepmap.eu';
 const STEEP_BASEMAP_PMTILES = `pmtiles://${STEEP_R2_BASE}/alps.pmtiles`;
 const STEEP_DEM_TILES  = 'https://steep-dem.ettore-rasca.workers.dev/terrarium/{z}/{x}/{y}.png';

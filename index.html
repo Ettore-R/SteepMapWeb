@@ -81,7 +81,7 @@
 <link rel="preconnect" href="https://steep-dem.ettore-rasca.workers.dev" crossorigin />
 <link rel="preconnect" href="https://unpkg.com" crossorigin />
 <link rel="preconnect" href="https://esm.sh" crossorigin />
-<link rel="dns-prefetch" href="https://api.maptiler.com" />
+<link rel="dns-prefetch" href="https://api.mapbox.com" />
 
 <style>
   :root{
@@ -2159,7 +2159,7 @@
  * (src/config/steepMapStyle.ts + src/config/api.ts):
  *   summer / winter : self-hosted Protomaps vector (cdn.steepmap.eu) + client hillshade
  *                     + client contours + peaks (+ ski pistes/lifts on winter)
- *   satellite       : MapTiler imagery + STEEP place/peak labels (NO contours)
+ *   satellite       : Mapbox satellite raster (same source as the app) + STEEP place/peak labels (NO contours)
  * Progressive enhancement: the <video> stays as the fallback for reduced-motion,
  * no-WebGL, and small screens; the live map crossfades in over it on capable devices. */
 (function(){
@@ -2200,7 +2200,8 @@
     maplibregl.addProtocol('pmtiles', new pmtiles.Protocol().tile);
 
     /* ==== constants (from src/config/api.ts) ==== */
-    const MAPTILER_KEY   = 'AqG3rk38fvtjAxeX1cJD';
+    // Mapbox public token (pk.…), same as the app's VITE_MAPBOX_TOKEN. Restrict it by URL in Mapbox.
+    const MAPBOX_TOKEN   = 'PASTE_MAPBOX_PK_TOKEN_HERE';
     const STEEP_R2_BASE  = 'https://cdn.steepmap.eu';
     const STEEP_BASEMAP_PMTILES = `pmtiles://${STEEP_R2_BASE}/alps.pmtiles`;
     const STEEP_SKI_RUNS_URL    = `pmtiles://${STEEP_R2_BASE}/ski/ski_runs.pmtiles`;
@@ -2209,7 +2210,19 @@
     const STEEP_GLYPHS_URL = `${STEEP_R2_BASE}/fonts/{fontstack}/{range}.pbf`;
     const STEEP_RELIEF_BEFORE_ID = 'water';
     const STEEP_PEAK_ICON = 'steep-peak-tri';
-    const SATELLITE_URL = `https://api.maptiler.com/maps/satellite/style.json?key=${MAPTILER_KEY}`;
+    /* Satellite: same Mapbox raster imagery as the app (src/config/api.ts), as an inline style. */
+    const SATELLITE_TILE_URL = `https://api.mapbox.com/v4/mapbox.satellite/{z}/{x}/{y}@2x.jpg?access_token=${MAPBOX_TOKEN}`;
+    const MAPBOX_SATELLITE_ATTRIBUTION =
+      '© <a href="https://www.mapbox.com/about/maps/" target="_blank" rel="noopener">Mapbox</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> © <a href="https://www.maxar.com/" target="_blank" rel="noopener">Maxar</a>';
+    const SATELLITE_STYLE = {
+      version: 8,
+      name: 'Mapbox Satellite (imagery only)',
+      glyphs: STEEP_GLYPHS_URL,
+      sources: { satellite: { type:'raster', tiles:[SATELLITE_TILE_URL], tileSize:256, maxzoom:18,
+                              attribution: MAPBOX_SATELLITE_ATTRIBUTION } },
+      layers: [{ id:'satellite', type:'raster', source:'satellite' }],
+    };
+    const HAS_MAPBOX_TOKEN = /^pk\./.test(MAPBOX_TOKEN);
 
     /* ==== palette (from src/config/steepMapStyle.ts) ==== */
     const STEEP_STYLE = {
@@ -2461,15 +2474,17 @@
     document.addEventListener('visibilitychange', updateRun);
 
     /* ---- basemap switcher ---- */
-    const STYLES = { summer:STEEP_MAP_STYLE, winter:STEEP_MAP_STYLE_WINTER, satellite:SATELLITE_URL };
+    const STYLES = { summer:STEEP_MAP_STYLE, winter:STEEP_MAP_STYLE_WINTER, satellite:SATELLITE_STYLE };
+    // Without a Mapbox token the satellite tiles can't load, so hide that option.
+    if (!HAS_MAPBOX_TOKEN) { const sb=document.querySelector('#mapswitch button[data-map="satellite"]'); if (sb) sb.style.display='none'; }
     const buttons = document.querySelectorAll('#mapswitch button');
     buttons.forEach(b => b.addEventListener('click', () => {
       const key=b.getAttribute('data-map');
       if(key===currentBasemap) return;
       buttons.forEach(x=>x.classList.remove('active')); b.classList.add('active');
       currentBasemap=key;
-      // Drop terrain and force a clean rebuild — diffing an object style against the
-      // satellite URL (with terrain active) can crash MapLibre's painter. Terrain +
+      // Drop terrain and force a clean rebuild — diffing between these styles
+      // (with terrain active) can crash MapLibre's painter. Terrain +
       // overlays are re-applied on 'style.load' (applyForCurrentBasemap).
       map.setTerrain(null);
       map.setStyle(STYLES[key], { diff:false });
